@@ -1,0 +1,36 @@
+{
+    "timers":
+[
+{"action":"300,1", "time":"00:15","repeat":"0,1,2,3,4,5,6","enabled": false},
+{"action":"300,2", "time":"01:00","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+{"action":"300,1", "time":"01:30","repeat":"0,1,2,3,4,5,6","enablednot":false},
+{"action":"300,2", "time":"02:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+{"action":"300,1", "time":"03:30","repeat":"0,1,2,3,4,5,6","enablednot":false},
+{"action":"300,2", "time":"04:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+{"action":"300,1", "time":"07:00","repeat":"0,1,2,3,4,5,6","enabled":false},
+{"action":"300,2", "time":"09:00","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+
+{"action":"100,1", "time":"20:35","repeat":"0,1,2,3,4,5,6","enabled":false},
+{"action":"100,2", "time":"02:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+{"action":"100,1", "time":"05:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+{"action":"100,2", "time":"07:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+{"action":"100,1", "time":"03:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+{"action":"100,2", "time":"04:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+{"action":"100,1", "time":"07:00","repeat":"0,1,2,3,4,5,6","enabled":false},
+{"action":"100,2", "time":"09:00","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+{"action":"200,1", "time":"07:00","repeat":"0,1,2,3,4,5,6","enabled":false},
+{"action":"200,2", "time":"09:00","repeat":"0,1,2,3,4,5,6","enabled":false},
+
+
+{"action":"5,1", "time":"20:30","repeat":"0,1,2,3,4,5,6","enabled":false},
+{"action":"5,2", "time":"08:01","repeat":"0,1,2,3,4,5,6","enabled":false}
+]
+}

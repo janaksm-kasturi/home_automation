@@ -1,0 +1,289 @@
+<html>
+
+<head>
+    <!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+    <link type="text/css" rel="stylesheet" href="css/materialize.min.css" media="screen,projection" />
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="text/javascript" src="js/materialize.min.js"></script>
+</head>
+<style>
+    .bwidth {
+        width: 130px;
+        margin: 5px;
+    }
+
+    .off {
+        background-color: red;
+    }
+</style>
+<script type="text/javascript" src="main.js"></script> 
+
+<body>
+    <div class="row">
+      
+        
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <div class="card-title">Projector
+                    </div>
+                </div>
+                <div class="card-action">
+                    <a onclick="callir('3,2')" class="waves-effect waves-light btn-large red lighten-2 bwidth"><i
+                            class="material-icons left">tv</i>OFF</a>
+                    <a onclick="callir('3,1')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">tv</i>on.</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Heater</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callrf('300,2')" class="waves-effect waves-light btn-large red lighten-2 bwidth"><i
+                            class="material-icons left">highlight</i>OFF</a>
+                    <a onclick="callrf('300,1')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">highlight</i>on.</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Hall Light</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callrf('200,2')" class="waves-effect waves-light btn-large red lighten-2 bwidth"><i
+                            class="material-icons left">highlight</i>OFF</a>
+                    <a onclick="callrf('200,1')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">highlight</i>on.</a>
+                </div>
+            </div>
+        </div>
+        
+     <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Hall light 2</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callrf('100,2')" class="waves-effect waves-light btn-large red lighten-2 bwidth"><i
+                            class="material-icons left">highlight</i>OFF</a>
+                    <a onclick="callrf('100,1')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">highlight</i>on.</a>
+                </div>
+            </div>
+        </div>
+ 
+
+        <div class="col s12 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Reminder</span>
+                    <p class="range-field">
+                        Min: 
+                        <input type="range" id="test5" min="0" max="60"
+                         oninput="showVal(this.value,true)" value="0"
+                            onchange="showVal(this.value,true)" />
+                    </p>
+                    <p class="range-field">
+                        Hrs: 
+                        <input type="range" id="test5" min="0" max="24" 
+                        value="0" oninput="showVal(this.value,false)"
+                            onchange="showVal(this.value,false)" />
+                    </p>
+                </div>
+                <div class="card-action">
+                    <a onclick="setReminder()"
+                    class="waves-effect waves-light btn-large bwidth"><i
+                        class="material-icons left">add_alert</i>Set</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col s12 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">L.L Light</span>
+                    <p class="range-field">
+                        Brightness: 
+                        <input type="range" id="test5" min="0" max="255" 
+                        value="0"  
+                            onchange="showLightBrightness(this.value,1)" />
+                        <input style="width: 100%;height: 50px;" type="color" id="favcolor" name="favcolor" value="#ffffff" 
+                        onchange="showLightColor(this.value,1)" >
+                    </p>
+                </div>
+                <div class="card-action"> 
+                    <a onclick="setLight(true,1)"
+                    class="waves-effect waves-light btn-large bwidth"><i
+                        class="material-icons left">wb_incandescent</i>On</a>
+                    <a onclick="setLight(false,1)"
+                    class="waves-effect waves-light btn-large bwidth red lighten-2"><i
+                        class="material-icons left">wb_incandescent</i>off</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col s12 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Clock/Lamp</span>
+                    <p class="range-field">
+                        Brightness: 
+                        <input type="range" id="test5" min="0" max="255" 
+                        value="0"  
+                            onchange="showLightBrightness(this.value,2)" />
+                        <input style="width: 100%;height: 50px;" type="color" id="favcolor" name="favcolor" value="#ffffff" 
+                        onchange="showLightColor(this.value,2)" >
+                    </p>
+                </div>
+                <div class="card-action"> 
+                    <a onclick="setLight(true,2)"
+                    class="waves-effect waves-light btn-large bwidth"><i
+                        class="material-icons left">wb_incandescent</i>On</a>
+                    <a onclick="setLight(false,2)"
+                    class="waves-effect waves-light btn-large bwidth red lighten-2"><i
+                        class="material-icons left">wb_incandescent</i>off</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">B.R Light</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callbulb()" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">wb_incandescent</i>tog</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Night Lamp</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callir('5,2')" class="waves-effect waves-light btn-large red lighten-2 bwidth"><i
+                            class="material-icons left">highlight</i>OFF</a>
+                    <a onclick="callir('5,1')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">highlight</i>on</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Sound Bar</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callSoundBar('0x540C')" class="waves-effect waves-light btn-large red lighten-2 bwidth"><i
+                            class="material-icons left">highlight</i>Pow</a>
+                    <a onclick="callSoundBar('0x4B0D')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">highlight</i>Src</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Fan</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callir('1,2')" class="waves-effect waves-light btn-large red lighten-2 bwidth"><i
+                            class="material-icons left">toys</i>OFF</a>
+                    <a onclick="callir('1,1')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">toys</i>on.</a>
+                    <a onclick="callir('1,4')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">toys</i>up.</a>
+                    <a onclick="callir('1,5')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">toys</i>osc</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s6 m4">
+            <div class="card blue-grey darken-1">
+                <div class="card-content white-text">
+                    <span class="card-title">Cooler</span>
+                </div>
+                <div class="card-action">
+                    <a onclick="callir('8,1')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">ac_unit</i>Tog</a>
+                    <a onclick="callir('8,3')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">ac_unit</i>up.</a>
+                    <a onclick="callir('8,5')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">ac_unit</i>osc</a>
+                    <a onclick="callir('8,4')" class="waves-effect waves-light btn-large bwidth"><i
+                            class="material-icons left">ac_unit</i>wat</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="fixed-action-btn">
+            <a class="btn-floating btn-large red">
+              <i class="large material-icons">mode_edit</i>
+            </a>
+            <ul>
+              <li><a class="btn-floating red modal-trigger"  href="#modal1">
+                  <i class="material-icons">insert_chart</i></a></li>
+            </ul>
+          </div>
+ 
+          <!-- Modal Structure -->
+          <div id="modal1" class="modal">
+            <div class="modal-content">
+              <h4>Automations</h4>
+               
+
+              <table  >
+                <thead>
+                  <tr>
+                      <th>Name</th>                      
+                      <th>Action</th>
+                      <th>Time</th>
+                      <th>Repeat</th>
+                      <th>Enabled</th>
+                  </tr>
+                </thead>
+        
+                <tbody id="automations">
+                  
+                </tbody>
+              </table>
+            
+              
+
+            </div>
+            <div class="modal-footer">
+              <a href="#!" class="modal-close waves-effect waves-green btn-flat">Save</a>
+            </div>
+          </div>
+    </div>
+
+
+</body>
+
+</html>
